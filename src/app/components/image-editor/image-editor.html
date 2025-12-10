@@ -1,0 +1,21 @@
+<div class="editor-container">
+    <div class="controls">
+        <input type="file" (change)="onFileSelected($event)" accept="image/*" class="file-input">
+        <button (click)="extractText()" [disabled]="!hasImage" class="btn">Extract Black Text</button>
+        <button (click)="downloadImage()" [disabled]="!hasResult" class="btn">Download Result</button>
+    </div>
+
+    <div class="work-area">
+        <div class="canvas-wrapper">
+            <h3>Source Image (Select region)</h3>
+            <canvas #sourceCanvas (mousedown)="onMouseDown($event)" (mousemove)="onMouseMove($event)"
+                (mouseup)="onMouseUp()" (mouseleave)="onMouseUp()" class="source-canvas">
+            </canvas>
+        </div>
+
+        <div class="result-wrapper" [class.hidden]="!hasResult">
+            <h3>Extracted Text</h3>
+            <canvas #resultCanvas class="result-canvas"></canvas>
+        </div>
+    </div>
+</div>
